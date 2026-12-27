@@ -5,17 +5,17 @@ terraform {
       version = "5.16.0"
     }
   }
-  backend azurerm {
-    resource_group_name = "nextops-backend-rg"
+  backend "azurerm" {
+    resource_group_name  = "nextops-backend-rg"
     storage_account_name = "nextopstfstate123"
     container_name       = "tfstate"
-    key                  = "dev.terraform.tfstate"
+    key                  = "qa.terraform.tfstate"
   }
-  
+
 }
 
 provider "azurerm" {
- features{
+  features {
 
- }
+  }
 }

@@ -23,13 +23,13 @@ module "public_ip" {
 }
 
 
-module "kv" {
+module "key_vault" {
   depends_on = [module.resource_group]
   source     = "../../moduls/azurerm_key_vault"
   kvs        = var.kvs
 }
 
-module "vm" {
+module "virtual_machine" {
   depends_on = [module.resource_group, module.virtual_network]
   source     = "../../moduls/azurerm_virtual_machine"
   vms        = var.vms
